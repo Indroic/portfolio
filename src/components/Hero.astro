@@ -1,0 +1,74 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<header id="top" style="max-width:1240px;margin:0 auto;position:relative;background:rgba(6,9,20,.45);overflow:hidden">
+<svg aria-hidden="true" viewBox="0 0 1240 700" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none">
+<g fill="none" stroke="#5B7CB8" stroke-width="1.5">
+<path d="M0 34 H300 L336 70 H720 L756 34 H1240"/>
+<path d="M0 668 H180 L216 632 H640 L676 668 H1240"/>
+<path d="M980 0 V34"/><path d="M420 700 V668"/><path d="M1180 34 V120 L1200 140 V300"/><path d="M60 34 V200 L40 220 V420"/>
+</g>
+<g fill="rgba(13,19,38,.55)" stroke="#5B7CB8" stroke-width="2"><circle cx="300" cy="34" r="4"/><circle cx="720" cy="70" r="4"/><circle cx="216" cy="632" r="4"/><circle cx="676" cy="668" r="4"/><circle cx="1200" cy="300" r="4"/><circle cx="40" cy="420" r="4"/></g>
+<circle r="4" fill="#46B88C"><animateMotion dur="7s" repeatCount="indefinite" path="M0 34 H300 L336 70 H720 L756 34 H1240"/></circle>
+<circle r="4" fill="#46B88C"><animateMotion dur="9s" repeatCount="indefinite" path="M1240 668 H676 L640 632 H216 L180 668 H0"/></circle>
+<circle r="4" fill="#46B88C"><animateMotion dur="6s" repeatCount="indefinite" path="M1180 34 V120 L1200 140 V300"/></circle>
+<circle r="4" fill="#46B88C"><animateMotion dur="8s" repeatCount="indefinite" path="M60 34 V200 L40 220 V420"/></circle>
+</svg>
+
+<svg aria-hidden="true" width="220" height="220" viewBox="0 0 220 220" style="position:absolute;left:24px;bottom:90px;pointer-events:none;opacity:.65">
+<defs><radialGradient id="pl2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8FB0FF"/><stop offset=".5" stop-color="#2A3F9C"/><stop offset="1" stop-color="#0A1030"/></radialGradient><clipPath id="cp2"><circle cx="110" cy="110" r="90"/></clipPath></defs>
+<circle cx="110" cy="110" r="97" fill="#5B7CB8" opacity=".12"/>
+<circle cx="110" cy="110" r="90" fill="url(#pl2)"/>
+<g clip-path="url(#cp2)"><rect x="10" y="62" width="200" height="14" fill="#9DB0D6" opacity=".18"/><rect x="10" y="92" width="200" height="26" fill="#3552C9" opacity=".3"/><rect x="10" y="130" width="200" height="10" fill="#9DB0D6" opacity=".15"/><rect x="10" y="152" width="200" height="20" fill="#22337F" opacity=".35"/></g>
+</svg>
+<div class="shoot" aria-hidden="true"></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:36px 56px;padding:56px 44px 40px;align-items:center">
+<div class="rise" style="flex:1 1 460px;display:flex;flex-direction:column;gap:22px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:#86A0CF">&gt; {t.heroKicker}<span class="cur">_</span></div>
+<h1 style="margin:0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:66px;line-height:1.05;letter-spacing:-.01em;color:#CBD6EC">{t.h1a} <span style="color:#86A0CF">{t.h1b}</span>.</h1>
+<p style="margin:0;font-size:19px;color:#AEBBD6;max-width:560px">{t.heroP} <span style="font-family:'JetBrains Mono',monospace;font-size:16px;background:rgba(34,48,92,.5);color:#86A0CF;padding:3px 10px;white-space:nowrap">pip install hexcore</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
+<a class="btn" href="#hexcore" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:#5B7CB8;color:#050914;font-weight:600;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))">{t.btnHex}</a>
+<a class="btn" href="#contacto" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border:1.5px solid #5B7CB8;color:#86A0CF;font-weight:600">{t.btnContact}</a>
+</div>
+</div>
+
+<!-- Layer chips -->
+<div class="rise" style="flex:1 1 440px;display:flex;flex-direction:column;animation-delay:.25s" role="img" aria-label={t.layersAria}>
+<div class="chip" style="margin:0 12px;background:rgba(7,11,24,.55);padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86A0CF" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="4" width="18" height="6"/><rect x="3" y="14" width="18" height="6"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:#86A0CF">{t.l3}</div>
+<div style="font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:600;color:#CBD6EC">{t.l3t}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px"><span style="padding:3px 9px;background:rgba(34,48,92,.5)">FastAPI</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">SQLAlchemy</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">Beanie</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">Redis</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">RabbitMQ</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">Celery</span></div></div>
+</div>
+<div style="display:flex;justify-content:space-around;height:34px;padding:0 60px"><div class="vtrace"><i></i></div><div class="vtrace"><i style="animation-delay:.6s"></i></div><div class="vtrace"><i style="animation-delay:1.2s"></i></div></div>
+<div class="chip" style="margin:0 12px;background:rgba(7,11,24,.55);padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#86A0CF" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l3 9M16 7l-3 9"/></svg></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:#86A0CF">{t.l2}</div>
+<div style="font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:600;color:#CBD6EC">{t.l2t}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px"><span style="padding:3px 9px;background:rgba(34,48,92,.5)">pipeline CQRS</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">registry</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">scheduler</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">projector</span><span style="padding:3px 9px;background:rgba(34,48,92,.5)">DTOs</span></div></div>
+</div>
+<div style="display:flex;justify-content:space-around;height:34px;padding:0 60px"><div class="vtrace"><i style="animation-delay:.3s"></i></div><div class="vtrace"><i style="animation-delay:.9s"></i></div><div class="vtrace"><i style="animation-delay:1.5s"></i></div></div>
+<div class="chip" style="margin:0 12px;background:rgba(14,26,66,.5);padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+<div class="ico" style="background:rgba(44,64,126,.55)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD6EC" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true"><path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z"/></svg></div>
+<div><div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:#9DB0D6">{t.l1}</div>
+<div style="font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:600;color:#CBD6EC">{t.l1t}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px"><span style="padding:3px 9px;background:rgba(44,64,126,.55)">repositories</span><span style="padding:3px 9px;background:rgba(44,64,126,.55)">uow</span><span style="padding:3px 9px;background:rgba(44,64,126,.55)">commands · queries</span><span style="padding:3px 9px;background:rgba(44,64,126,.55)">buses</span><span style="padding:3px 9px;background:rgba(44,64,126,.55)">event store</span></div></div>
+</div>
+<div style="margin-top:12px;font-size:14px;color:#8A97B5">{t.layersNote}</div>
+</div>
+</div>
+
+<!-- HUD -->
+<div style="position:relative;display:flex;flex-wrap:wrap;background:rgba(7,11,24,.55)">
+<div class="hud" style="flex:1 1 220px;padding:18px 28px;display:flex;gap:14px;align-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B7CB8" stroke-width="1.8" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/></svg><div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#86A0CF">{t.hVersions}</div><div style="font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;color:#CBD6EC;line-height:1.15">73</div></div></div>
+<div class="hud" style="flex:1 1 220px;padding:18px 28px;display:flex;gap:14px;align-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B7CB8" stroke-width="1.8" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#86A0CF">{t.hPackages}</div><div style="font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;color:#CBD6EC;line-height:1.15">PyPI + npm</div></div></div>
+<div class="hud" style="flex:1 1 220px;padding:18px 28px;display:flex;gap:14px;align-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B7CB8" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#86A0CF">{t.hDocs}</div><div style="font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;color:#CBD6EC;line-height:1.15">ES + EN</div></div></div>
+<div class="hud" style="flex:1 1 220px;padding:18px 28px;display:flex;gap:14px;align-items:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B7CB8" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#86A0CF">{t.hSince}</div><div style="font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700;color:#CBD6EC;line-height:1.15">{t.hSinceVal}</div></div></div>
+</div>
+</header>

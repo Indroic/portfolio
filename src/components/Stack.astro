@@ -1,0 +1,59 @@
+---
+import type { Dict } from '../i18n/es';
+import { techGroups, iconFor, type Level } from '../data/tech';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+
+const levelName: Record<Level, string> = { 1: t.lv1, 2: t.lv2, 3: t.lv3 };
+const legend: { level: Level; name: string; desc: string }[] = [
+  { level: 3, name: t.lv3, desc: t.lv3d },
+  { level: 2, name: t.lv2, desc: t.lv2d },
+  { level: 1, name: t.lv1, desc: t.lv1d },
+];
+---
+<section id="stack" style="max-width:1240px;margin:0 auto;padding:48px 24px 0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:780px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:#86A0CF">&gt; {t.tkLabel}</div>
+<h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:38px;line-height:1.1;font-weight:700;color:#CBD6EC">{t.tkH}</h2>
+<p style="margin:0">{t.tkP}</p>
+</div>
+
+<div class="panel" style="background:rgba(13,19,38,.55);padding:18px 22px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center">
+{legend.map((l) => (
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="pips" aria-hidden="true"><i></i><i class:list={[l.level < 2 && 'off']}></i><i class:list={[l.level < 3 && 'off']}></i></span>
+    <span><strong style="color:#CBD6EC">{l.name}</strong> <span style="color:#8A97B5;font-size:15px">{l.desc}</span></span>
+  </div>
+))}
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+{techGroups.map((g) => (
+  <div class="panel" style="flex:1 1 340px;background:rgba(13,19,38,.55);padding:22px 24px;display:flex;flex-direction:column;gap:10px">
+    <h3 style="margin:0 0 4px;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:600;color:#CBD6EC">{t[g.key]}</h3>
+    {g.items.map((it) => {
+      const icon = iconFor(it.icon);
+      return (
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:rgba(7,11,24,.55)">
+          <span style="display:inline-flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#AEBBD6">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:rgba(34,48,92,.5)">
+              {icon.kind === 'brand' ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#9DB0D6" aria-hidden="true"><path d={icon.d} /></svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9DB0D6" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true"><path d={icon.d} /></svg>
+              )}
+            </span>{it.name}
+          </span>
+          <span class="pips" role="img" aria-label={levelName[it.level]}>
+            <i></i><i class:list={[it.level < 2 && 'off']}></i><i class:list={[it.level < 3 && 'off']}></i>
+          </span>
+        </div>
+      );
+    })}
+  </div>
+))}
+</div>
+</section>

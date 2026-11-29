@@ -1,0 +1,51 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+
+// Icono de cada paso (el mismo orden para español e inglés).
+const icons = [
+  'M9 18h6M10 21h4M12 3a6 6 0 00-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 00-4-10z',
+  'M12 3v18M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z',
+  'M6 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM6 15.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM18 6.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM6 8.5v7M18 11.5c0 4-6 3-10.5 5.5',
+  'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7',
+  'M13 2L4 14h7l-1 8 9-12h-7z',
+];
+---
+<section id="metodo" style="position:relative;max-width:1240px;margin:0 auto;padding:48px 24px 0;display:flex;flex-direction:column;gap:26px">
+<svg class="solar" aria-hidden="true" width="320" height="170" viewBox="0 0 320 170" style="position:absolute;right:24px;top:24px;pointer-events:none">
+<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CBD6EC"/><stop offset=".4" stop-color="#9DB0D6"/><stop offset="1" stop-color="#5B7CB8" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="#5B7CB8" stroke-width="1.2" opacity=".6">
+<ellipse cx="160" cy="85" rx="60" ry="22"/><ellipse cx="160" cy="85" rx="105" ry="40"/><ellipse cx="160" cy="85" rx="150" ry="62"/>
+</g>
+<circle cx="160" cy="85" r="16" fill="url(#sun)"/>
+<circle r="4" fill="#9DB0D6"><animateMotion dur="6s" repeatCount="indefinite" path="M100 85 a60 22 0 1 0 120 0 a60 22 0 1 0 -120 0"/></circle>
+<circle r="5" fill="#86A0CF"><animateMotion dur="11s" repeatCount="indefinite" path="M55 85 a105 40 0 1 1 210 0 a105 40 0 1 1 -210 0"/></circle>
+<circle r="4" fill="#46B88C"><animateMotion dur="17s" repeatCount="indefinite" path="M10 85 a150 62 0 1 0 300 0 a150 62 0 1 0 -300 0"/></circle>
+</svg>
+<div style="display:flex;flex-direction:column;gap:10px;max-width:780px">
+<div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:#86A0CF">&gt; {t.mLabel}</div>
+<h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:38px;line-height:1.1;font-weight:700;color:#CBD6EC">{t.mH}</h2>
+<p style="margin:0">{t.mP}</p>
+</div>
+<ol class="panel" style="list-style:none;margin:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 0;background:rgba(13,19,38,.55);padding:28px 24px">
+{t.steps.map((s, i) => (
+  <>
+    <li class="chip" style="flex:1 1 150px;margin:0 10px;background:rgba(7,11,24,.55);padding:16px 16px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-family:'Chakra Petch',sans-serif;font-size:44px;font-weight:700;line-height:1;color:#86A0CF">{s.l}</div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B7CB8" stroke-width="1.8" aria-hidden="true"><path d={icons[i]} /></svg>
+      </div>
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:19px;font-weight:600;color:#CBD6EC">{s.w}</div>
+      <div style="font-size:14px;color:#8A97B5;line-height:1.45">{s.t}</div>
+    </li>
+    {i < t.steps.length - 1 && (
+      <li class="conn" style="flex:0 0 36px" aria-hidden="true"><span class="pad"></span><div class="trace"><i style={`animation-delay:${i * 0.5}s`}></i></div><span class="pad"></span></li>
+    )}
+  </>
+))}
+</ol>
+</section>

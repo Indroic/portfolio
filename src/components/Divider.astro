@@ -1,0 +1,8 @@
+---
+interface Props {
+  duration?: number;
+  delay?: number;
+}
+const { duration = 5, delay = 0 } = Astro.props;
+---
+<div class="divider" aria-hidden="true"><div><span class="pad"></span><div class="trace"><i style={`animation-duration:${duration}s;animation-delay:${delay}s`}></i></div><span class="pad"></span></div></div>

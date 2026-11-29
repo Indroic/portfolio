@@ -1,0 +1,28 @@
+---
+import type { Dict } from '../i18n/es';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+
+// Rutas de icono (24x24, trazo) de cada sección.
+const items = [
+  { id: 'top', label: t.nHome, d: 'M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z' },
+  { id: 'hexcore', label: 'HexCore', d: 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10' },
+  { id: 'proyectos', label: t.nProjects, d: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5' },
+  { id: 'stack', label: t.nStack, d: 'M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4' },
+  { id: 'metodo', label: t.nMethod, d: 'M20 11a8 8 0 10-2.3 5.7M20 4v7h-7' },
+  { id: 'sobre-mi', label: t.nAbout, d: 'M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-5 4-7 8-7s7 2 8 7' },
+  { id: 'contacto', label: t.navContact, d: 'M3 5h18v14H3zM3 7l9 6 9-6' },
+];
+---
+<nav class="snavs" aria-label={t.navAria} data-sidenav>
+<i aria-hidden="true"></i>
+{items.map((it, i) => (
+  <a class:list={['snav', i === 0 && 'on']} href={`#${it.id}`} data-target={it.id} aria-label={it.label} aria-current={i === 0 ? 'true' : undefined}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.9" aria-hidden="true"><path d={it.d} /></svg>
+    <span class="tip">{it.label}</span>
+  </a>
+))}
+</nav>

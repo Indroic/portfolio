@@ -1,0 +1,108 @@
+---
+import type { Dict } from '../i18n/es';
+import type { Lang } from '../i18n';
+
+interface Props {
+  t: Dict;
+  lang: Lang;
+}
+const { t, lang } = Astro.props;
+
+// Antispam opcional: solo se activa si la clave pública de Cloudflare Turnstile está configurada.
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefined;
+---
+<section id="contacto" style="max-width:1240px;margin:0 auto;padding:48px 24px 0">
+<div style="position:relative;background:rgba(13,19,38,.55);overflow:hidden">
+<svg aria-hidden="true" viewBox="0 0 1240 360" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none">
+<g fill="none" stroke="#5B7CB8" stroke-width="1.5"><path d="M1240 50 H900 L864 86 H560"/><path d="M1240 310 H980 L944 274 H700"/><path d="M1100 86 V200 L1120 220 V310"/></g>
+<g fill="rgba(13,19,38,.55)" stroke="#5B7CB8" stroke-width="2"><circle cx="560" cy="86" r="4"/><circle cx="700" cy="274" r="4"/><circle cx="1100" cy="86" r="4"/></g>
+<circle r="4" fill="#46B88C"><animateMotion dur="5s" repeatCount="indefinite" path="M1240 50 H900 L864 86 H560"/></circle>
+<circle r="4" fill="#46B88C"><animateMotion dur="6s" repeatCount="indefinite" path="M1240 310 H980 L944 274 H700"/></circle>
+<circle r="4" fill="#46B88C"><animateMotion dur="4s" repeatCount="indefinite" path="M1100 86 V200 L1120 220 V310"/></circle>
+</svg>
+<svg class="galaxy" aria-hidden="true" width="330" height="330" viewBox="0 0 320 320" style="position:absolute;right:36px;top:50%;margin-top:-165px;pointer-events:none;opacity:.9">
+<defs><radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CBD6EC"/><stop offset=".3" stop-color="#9DB0D6"/><stop offset="1" stop-color="#5B7CB8" stop-opacity="0"/></radialGradient></defs>
+<g transform="rotate(-20 160 160)"><g transform="translate(0 61) scale(1 .62)">
+<g class="spin" style="transform-origin:160px 160px">
+<g fill="none" stroke="#86A0CF" stroke-linecap="round">
+<path d="M160 160 C190 148 235 158 255 200 S255 285 175 300" stroke-width="2.2" opacity=".75"/>
+<path d="M160 160 C190 148 235 158 255 200 S255 285 175 300" stroke-width="12" opacity=".12"/>
+<path d="M160 160 C130 172 85 162 65 120 S65 35 145 20" stroke-width="2.2" opacity=".75"/>
+<path d="M160 160 C130 172 85 162 65 120 S65 35 145 20" stroke-width="12" opacity=".12"/>
+</g>
+<g fill="#AEBBD6"><circle cx="225" cy="172" r="1.6"/><circle cx="248" cy="210" r="1.4"/><circle cx="238" cy="262" r="1.8"/><circle cx="205" cy="291" r="1.3"/><circle cx="95" cy="148" r="1.6"/><circle cx="72" cy="110" r="1.4"/><circle cx="82" cy="58" r="1.8"/><circle cx="115" cy="29" r="1.3"/><circle cx="200" cy="186" r="1.2"/><circle cx="120" cy="134" r="1.2"/></g>
+</g>
+<circle cx="160" cy="160" r="22" fill="url(#core)"/>
+</g></g>
+</svg>
+<div style="position:relative;padding:48px 44px;display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:42px;line-height:1.08;font-weight:700;color:#CBD6EC;max-width:760px">{t.cH}</h2>
+<p style="margin:0;max-width:520px;font-size:18px">{t.cP}</p>
+
+<div
+  data-contact
+  data-lang={lang}
+  data-err-name={t.errName}
+  data-err-email={t.errEmail}
+  data-err-msg={t.errMsg}
+  data-err-server={t.errServer}
+  data-err-rate={t.errRate}
+>
+  <form data-state-panel="idle" novalidate style="max-width:620px;background:rgba(2,4,12,.62);padding:24px;display:flex;flex-direction:column;gap:18px">
+    <div style="margin:-24px -24px 0;padding:12px 20px;background:rgba(40,64,150,.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+      <div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:#9DB0D6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9DB0D6" stroke-width="1.9" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>&gt; {t.formTitle}<span class="cur">_</span></div>
+      <div style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A97B5"><i class="pad" style="background:#46B88C;border-color:#46B88C;display:inline-block"></i>{t.formOpen}</div>
+    </div>
+    <div style="display:flex;align-items:center" aria-hidden="true"><span class="pad"></span><div class="trace"><i style="animation-duration:3.2s"></i></div><span class="pad"></span></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px">
+        <label for="f-name" class="flabel">{t.cName}</label>
+        <div class="fw"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><input id="f-name" name="name" class="fld" type="text" autocomplete="name" maxlength="80" required placeholder={t.phName}><i class="fl"></i></div>
+      </div>
+      <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px">
+        <label for="f-email" class="flabel">{t.cEmail}</label>
+        <div class="fw"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg><input id="f-email" name="email" class="fld" type="email" autocomplete="email" maxlength="120" required placeholder={t.phEmail}><i class="fl"></i></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><label for="f-msg" class="flabel">{t.cMsg}</label><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A97B5"><span data-count>0</span>/500</span></div>
+      <div class="fw"><svg class="fi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><textarea id="f-msg" name="message" class="fld" rows="5" maxlength="500" required placeholder={t.phMsg}></textarea><i class="fl"></i></div>
+    </div>
+
+    <!-- Campo trampa para bots: las personas no lo ven ni lo rellenan -->
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="dark"></div>}
+
+    <div data-error role="alert" style="font-size:15px;color:#FFB4B4" hidden></div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+      <button type="submit" class="sendbtn" style="position:relative;overflow:hidden;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;background:#5B7CB8;color:#050914;border:0;border-radius:0;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:16px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050914" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>{t.cSend}</button>
+      <span style="font-size:14px;color:#8A97B5">{t.cNote}</span>
+    </div>
+  </form>
+
+  <div data-state-panel="sending" hidden role="status" style="max-width:620px;background:rgba(2,4,12,.62);padding:36px 28px;flex-direction:column;gap:16px">
+    <div style="font-family:'Chakra Petch',sans-serif;font-size:24px;font-weight:700;color:#CBD6EC">{t.sendingH}</div>
+    <div style="color:#8A97B5">{t.sendingP}</div>
+    <div style="display:flex;align-items:center" aria-hidden="true"><span class="pad"></span><div class="trace"><i style="animation-duration:.9s"></i></div><span class="pad"></span></div>
+  </div>
+
+  <div data-state-panel="sent" hidden role="status" style="position:relative;overflow:hidden;max-width:620px;background:rgba(2,4,12,.62);padding:28px;flex-direction:column;gap:12px">
+    <svg class="fly" aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9DB0D6" stroke-width="1.6"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+    <div style="display:flex;align-items:center;gap:12px"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#46B88C" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div><div style="font-family:'Chakra Petch',sans-serif;font-size:24px;font-weight:700;color:#CBD6EC">{t.sentH}</div></div>
+    <div>{t.sentP}</div>
+    <div><button type="button" data-again style="cursor:pointer;min-height:44px;padding:0 20px;background:rgba(34,48,92,.6);color:#AEBBD6;border:0;border-radius:0;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:15px">{t.sentAgain}</button></div>
+  </div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">
+<a class="btn" href="https://github.com/Indroic" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border:1.5px solid #5B7CB8;color:#86A0CF;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#86A0CF" stroke-width="2" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg>github.com/Indroic</a>
+</div>
+</div>
+</div>
+<div style="padding:28px 0 40px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#8A97B5">© {new Date().getFullYear()} David Latosefki</div>
+</section>
+
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}

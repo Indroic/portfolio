@@ -1,0 +1,25 @@
+---
+import type { Dict } from '../i18n/es';
+import { pathFor, type Lang } from '../i18n';
+
+interface Props {
+  t: Dict;
+  lang: Lang;
+}
+const { t, lang } = Astro.props;
+---
+<div style="max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between">
+<a href="#top" style="display:inline-flex;align-items:center;gap:10px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:21px;color:#CBD6EC">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B7CB8" stroke-width="1.8" stroke-linejoin="miter" aria-hidden="true"><path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z"/><circle cx="12" cy="12" r="2.2"/></svg>
+David Latosefki</a>
+<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:15px;font-weight:500">
+<a class="link" href="#hexcore" style="min-height:44px;display:inline-flex;align-items:center">HexCore</a>
+<a class="link" href="#proyectos" style="min-height:44px;display:inline-flex;align-items:center">{t.navProjects}</a>
+<a class="link" href="#metodo" style="min-height:44px;display:inline-flex;align-items:center">{t.navMethod}</a>
+<a class="btn" href="#contacto" style="min-height:44px;display:inline-flex;align-items:center;padding:0 20px;background:#5B7CB8;color:#050914;font-weight:600">{t.navContact}</a>
+<div role="group" aria-label={t.langLabel} style="display:flex;gap:2px;margin-left:4px">
+<a class:list={['langbtn', lang === 'es' && 'on']} href={pathFor('es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+<a class:list={['langbtn', lang === 'en' && 'on']} href={pathFor('en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+</div>
+</nav>
+</div>

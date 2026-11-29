@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Background from './Background.astro';
+import SideNav from './SideNav.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import HexCore from './HexCore.astro';
+import Projects from './Projects.astro';
+import Stack from './Stack.astro';
+import Method from './Method.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import Divider from './Divider.astro';
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<Base lang={lang} title={t.metaTitle} description={t.metaDesc}>
+  <Background />
+  <SideNav t={t} />
+  <Header t={t} lang={lang} />
+  <main>
+    <Hero t={t} />
+    <Divider duration={5} />
+    <HexCore t={t} />
+    <Divider duration={6} delay={1} />
+    <Projects t={t} />
+    <Divider duration={5.5} delay={2} />
+    <Stack t={t} />
+    <Divider duration={6} delay={1.5} />
+    <Method t={t} />
+    <Divider duration={6} delay={3} />
+    <About t={t} />
+    <Divider duration={5} delay={0.5} />
+    <Contact t={t} lang={lang} />
+  </main>
+</Base>

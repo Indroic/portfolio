@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Notas privadas de producto y herramientas de diseño (no se publican)
+PRODUCT.md
+.impeccable/
+diagrams/
