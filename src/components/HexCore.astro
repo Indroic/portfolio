@@ -43,13 +43,14 @@ const { t } = Astro.props;
 
 <div style="flex:1 1 400px;display:flex;flex-direction:column;justify-content:center;gap:10px" role="img" aria-label={t.scAria}>
 <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A97B5;margin-bottom:2px">{t.scTitle}</div>
-<div style="display:flex;align-items:stretch;gap:0">
+<div class="schema" style="display:flex;align-items:stretch;gap:0">
 <div style="flex:1 1 auto;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center"><div class="chip" style="flex:1;margin:0 10px;background:rgba(7,11,24,.55);padding:10px 14px"><div style="font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:600;color:#CBD6EC">{t.scA}</div><div style="font-size:13px;color:#8A97B5;line-height:1.35">{t.scList}</div></div></div>
 <div style="display:flex;align-items:center"><div class="chip" style="flex:1;margin:0 10px;background:rgba(7,11,24,.55);padding:10px 14px"><div style="font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:600;color:#CBD6EC">{t.scB}</div><div style="font-size:13px;color:#8A97B5;line-height:1.35">{t.scList}</div></div></div>
 <div style="display:flex;align-items:center"><div class="chip" style="flex:1;margin:0 10px;background:rgba(7,11,24,.55);padding:10px 14px"><div style="font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:600;color:#CBD6EC">{t.scC}</div><div style="font-size:13px;color:#8A97B5;line-height:1.35">{t.scList}</div></div></div>
 </div>
-<div style="flex:0 0 96px;position:relative;display:flex;flex-direction:column;gap:12px">
+<div class="mconn conn" aria-hidden="true"><span class="pad"></span><div class="trace"><i></i></div><span class="pad"></span></div>
+<div class="merge" style="flex:0 0 96px;position:relative;display:flex;flex-direction:column;gap:12px">
 <div style="flex:1;display:flex;align-items:center"><div class="trace" style="flex:none;width:60%"><i></i></div></div>
 <div style="flex:1;display:flex;align-items:center"><div class="trace" style="flex:none;width:60%"><i style="animation-delay:.7s"></i></div></div>
 <div style="flex:1;display:flex;align-items:center"><div class="trace" style="flex:none;width:60%"><i style="animation-delay:1.4s"></i></div></div>
@@ -58,7 +59,7 @@ const { t } = Astro.props;
 <div class="trace" style="position:absolute;left:60%;right:0;top:50%;margin-top:-1px;flex:none"><i style="animation-delay:1.2s"></i></div>
 <span class="pad" style="position:absolute;left:60%;top:50%;margin:-4px 0 0 -4px;background:#050914"></span>
 </div>
-<div style="flex:0 0 170px;display:flex;align-items:center"><div class="chip" style="flex:1;margin:0 10px 0 0;background:rgba(44,64,126,.55);padding:18px 14px;display:flex;flex-direction:column;gap:4px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#CBD6EC" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z"/></svg><div style="font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:#CBD6EC">hexcore</div><div style="font-size:13px;color:#AEBBD6;line-height:1.35">{t.scOut}</div></div></div>
+<div class="hexwrap" style="flex:0 0 170px;display:flex;align-items:center"><div class="chip" style="flex:1;margin:0 10px 0 0;background:rgba(44,64,126,.55);padding:18px 14px;display:flex;flex-direction:column;gap:4px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#CBD6EC" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z"/></svg><div style="font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:#CBD6EC">hexcore</div><div style="font-size:13px;color:#AEBBD6;line-height:1.35">{t.scOut}</div></div></div>
 </div>
 </div>
 </div>
@@ -66,7 +67,7 @@ const { t } = Astro.props;
 <!-- Ecosystem -->
 <div class="panel" style="background:rgba(13,19,38,.55);padding:24px 28px" role="img" aria-label={t.ecoAria}>
 <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:#86A0CF;margin-bottom:16px">{t.ecoTitle}</div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 0">
+<div class="chain" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 0">
 <div class="chip" style="flex:1 1 150px;margin:0 10px;background:rgba(7,11,24,.55);padding:12px 14px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A97B5">{t.ecoBackend}</div><div style="font-family:'Chakra Petch',sans-serif;font-size:18px;font-weight:600;color:#CBD6EC">{t.ecoApp}</div></div>
 <div class="conn"><span class="pad"></span><div class="trace"><i></i></div><span class="pad"></span></div>
 <div class="chip" style="flex:2 1 230px;margin:0 10px;background:rgba(14,26,66,.5);padding:12px 14px"><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9DB0D6">PYTHON · PYPI</div><div style="font-family:'Chakra Petch',sans-serif;font-size:18px;font-weight:600;color:#CBD6EC">hexcore + Darwin</div><div style="font-size:14px;color:#8A97B5;line-height:1.4">{t.ecoAuth}</div></div>

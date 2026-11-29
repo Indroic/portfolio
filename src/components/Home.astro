@@ -20,7 +20,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = getDict(lang);
 ---
-<Base lang={lang} title={t.metaTitle} description={t.metaDesc}>
+<Base lang={lang} title={t.metaTitle} description={t.metaDesc} imageAlt={t.ogAlt}>
   <Background />
   <SideNav t={t} />
   <Header t={t} lang={lang} />

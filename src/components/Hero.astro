@@ -20,14 +20,14 @@ const { t } = Astro.props;
 <circle r="4" fill="#46B88C"><animateMotion dur="8s" repeatCount="indefinite" path="M60 34 V200 L40 220 V420"/></circle>
 </svg>
 
-<svg aria-hidden="true" width="220" height="220" viewBox="0 0 220 220" style="position:absolute;left:24px;bottom:90px;pointer-events:none;opacity:.65">
+<svg class="planet-hero" aria-hidden="true" width="220" height="220" viewBox="0 0 220 220" style="position:absolute;left:24px;bottom:90px;pointer-events:none;opacity:.65">
 <defs><radialGradient id="pl2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8FB0FF"/><stop offset=".5" stop-color="#2A3F9C"/><stop offset="1" stop-color="#0A1030"/></radialGradient><clipPath id="cp2"><circle cx="110" cy="110" r="90"/></clipPath></defs>
 <circle cx="110" cy="110" r="97" fill="#5B7CB8" opacity=".12"/>
 <circle cx="110" cy="110" r="90" fill="url(#pl2)"/>
 <g clip-path="url(#cp2)"><rect x="10" y="62" width="200" height="14" fill="#9DB0D6" opacity=".18"/><rect x="10" y="92" width="200" height="26" fill="#3552C9" opacity=".3"/><rect x="10" y="130" width="200" height="10" fill="#9DB0D6" opacity=".15"/><rect x="10" y="152" width="200" height="20" fill="#22337F" opacity=".35"/></g>
 </svg>
 <div class="shoot" aria-hidden="true"></div>
-<div style="position:relative;display:flex;flex-wrap:wrap;gap:36px 56px;padding:56px 44px 40px;align-items:center">
+<div class="hero-in" style="position:relative;display:flex;flex-wrap:wrap;gap:36px 56px;padding:56px 44px 40px;align-items:center">
 <div class="rise" style="flex:1 1 460px;display:flex;flex-direction:column;gap:22px">
 <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;color:#86A0CF">&gt; {t.heroKicker}<span class="cur">_</span></div>
 <h1 style="margin:0;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:66px;line-height:1.05;letter-spacing:-.01em;color:#CBD6EC">{t.h1a} <span style="color:#86A0CF">{t.h1b}</span>.</h1>

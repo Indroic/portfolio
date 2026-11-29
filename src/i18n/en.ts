@@ -7,6 +7,7 @@ export const en: Dict = {
   metaTitle: 'David Latosefki | Backend developer',
   metaDesc:
     'Backend developer in Venezuela. I design first, then I build, and I turn what I repeat into a library: HexCore (PyPI and npm).',
+  ogAlt: 'Preview of indroic.dev: “Good design saves you headaches”, portfolio of David Latosefki, backend developer.',
   langLabel: 'Language',
 
   navAria: 'Page sections',

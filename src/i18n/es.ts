@@ -6,6 +6,7 @@ export const es = {
   metaTitle: 'David Latosefki | Desarrollador backend',
   metaDesc:
     'Desarrollador backend en Venezuela. Primero diseño, luego implemento, y lo que me repito lo convierto en librería: HexCore (PyPI y npm).',
+  ogAlt: 'Vista previa de indroic.dev: «Un buen diseño ahorra dolores de cabeza», portafolio de David Latosefki, desarrollador backend.',
   langLabel: 'Idioma',
 
   navAria: 'Secciones de la página',
