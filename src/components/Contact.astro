@@ -13,7 +13,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefi
 ---
 <section id="contacto" style="max-width:1240px;margin:0 auto;padding:48px 24px 0">
 <div style="position:relative;background:rgba(13,19,38,.55);overflow:hidden">
-<svg aria-hidden="true" viewBox="0 0 1240 360" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none">
+<svg class="contact-deco" aria-hidden="true" viewBox="0 0 1240 360" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none">
 <g fill="none" stroke="#5B7CB8" stroke-width="1.5"><path d="M1240 50 H900 L864 86 H560"/><path d="M1240 310 H980 L944 274 H700"/><path d="M1100 86 V200 L1120 220 V310"/></g>
 <g fill="rgba(13,19,38,.55)" stroke="#5B7CB8" stroke-width="2"><circle cx="560" cy="86" r="4"/><circle cx="700" cy="274" r="4"/><circle cx="1100" cy="86" r="4"/></g>
 <circle r="4" fill="#46B88C"><animateMotion dur="5s" repeatCount="indefinite" path="M1240 50 H900 L864 86 H560"/></circle>
@@ -35,7 +35,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefi
 <circle cx="160" cy="160" r="22" fill="url(#core)"/>
 </g></g>
 </svg>
-<div style="position:relative;padding:48px 44px;display:flex;flex-direction:column;gap:20px">
+<div class="contact-in" style="position:relative;padding:48px 44px;display:flex;flex-direction:column;gap:20px">
 <h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:42px;line-height:1.08;font-weight:700;color:#CBD6EC;max-width:760px">{t.cH}</h2>
 <p style="margin:0;max-width:520px;font-size:18px">{t.cP}</p>
 
@@ -48,8 +48,8 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY as string | undefi
   data-err-server={t.errServer}
   data-err-rate={t.errRate}
 >
-  <form data-state-panel="idle" novalidate style="max-width:620px;background:rgba(2,4,12,.62);padding:24px;display:flex;flex-direction:column;gap:18px">
-    <div style="margin:-24px -24px 0;padding:12px 20px;background:rgba(40,64,150,.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+  <form class="cform" data-state-panel="idle" novalidate style="max-width:620px;background:rgba(2,4,12,.62);padding:24px;flex-direction:column;gap:18px">
+    <div class="fhead" style="margin:-24px -24px 0;padding:12px 20px;background:rgba(40,64,150,.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
       <div style="display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:#9DB0D6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9DB0D6" stroke-width="1.9" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>&gt; {t.formTitle}<span class="cur">_</span></div>
       <div style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A97B5"><i class="pad" style="background:#46B88C;border-color:#46B88C;display:inline-block"></i>{t.formOpen}</div>
     </div>
