@@ -58,6 +58,32 @@ export function rateLimited(ip: string, now = Date.now()): boolean {
   return false;
 }
 
+// ---------- Tope global y mensajes repetidos ----------
+// Protegen la cuota del servicio de correo si alguien reparte un ataque entre muchas IP.
+const GLOBAL_WINDOW_MS = 60 * 60 * 1000;
+const GLOBAL_MAX = 20;
+const globalHits: number[] = [];
+
+/** Máximo de mensajes válidos por hora entre todos los visitantes. */
+export function globallyLimited(now = Date.now()): boolean {
+  while (globalHits.length > 0 && now - globalHits[0] >= GLOBAL_WINDOW_MS) globalHits.shift();
+  if (globalHits.length >= GLOBAL_MAX) return true;
+  globalHits.push(now);
+  return false;
+}
+
+const DUPLICATE_WINDOW_MS = 60 * 60 * 1000;
+const recent = new Map<string, number>();
+
+/** Detecta el mismo mensaje del mismo correo repetido dentro de la última hora. */
+export function isDuplicate(input: ContactInput, now = Date.now()): boolean {
+  const key = input.email.trim().toLowerCase() + '|' + input.message.trim().toLowerCase();
+  for (const [k, t] of recent) if (now - t >= DUPLICATE_WINDOW_MS) recent.delete(k);
+  if (recent.has(key)) return true;
+  recent.set(key, now);
+  return false;
+}
+
 // ---------- Cloudflare Turnstile (opcional) ----------
 export async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET;

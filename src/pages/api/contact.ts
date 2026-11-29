@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { parse, validate, rateLimited, verifyTurnstile, sendEmail } from '@/lib/contact';
+import { parse, validate, rateLimited, globallyLimited, isDuplicate, verifyTurnstile, sendEmail } from '@/lib/contact';
 
 // Esta ruta se ejecuta en el servidor; el resto del sitio es estático.
 export const prerender = false;
@@ -52,6 +52,10 @@ export const POST: APIRoute = async ({ request }) => {
   if (invalid) return json({ ok: false, code: invalid }, 400);
 
   if (!(await verifyTurnstile(input.turnstile, ip))) return json({ ok: false, code: 'captcha' }, 400);
+
+  // Un mensaje idéntico repetido se responde como "ok" sin volver a enviarlo.
+  if (isDuplicate(input)) return json({ ok: true });
+  if (globallyLimited()) return json({ ok: false, code: 'rate' }, 429);
 
   try {
     await sendEmail(input);
