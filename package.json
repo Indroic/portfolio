@@ -18,11 +18,13 @@
     "@fontsource/chakra-petch": "^5.3.0",
     "@fontsource/hanken-grotesk": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "nodemailer": "^10.6.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
     "typescript": "^6.0.3"
   }
 }

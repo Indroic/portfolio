@@ -40,14 +40,14 @@ Las importaciones usan el alias `@/` (apunta a `src/`), por ejemplo `import { ge
 
 ## Formulario de contacto
 
-`POST /api/contact` valida en el servidor, limita los envíos (5 cada 10 minutos por IP), descarta bots con un campo trampa, comprueba el origen y, si configuras Turnstile, verifica el desafío. Envía el correo con [Resend](https://resend.com). Variables en [`.env.example`](./.env.example).
+`POST /api/contact` valida en el servidor, limita los envíos (5 cada 10 minutos por IP), descarta bots con un campo trampa, comprueba el origen y, si configuras Turnstile, verifica el desafío. Envía el correo por SMTP autenticado (puerto 465) a un servidor propio, por ejemplo [Stalwart](https://stalw.art). Variables en [`.env.example`](./.env.example).
 
-Sin `RESEND_API_KEY`, en desarrollo el mensaje solo se registra en consola; en producción el formulario responde con error (no finge que envió).
+Sin `SMTP_HOST`, `SMTP_USER` y `SMTP_PASSWORD`, en desarrollo el mensaje solo se registra en consola; en producción el formulario responde con error (no finge que envió).
 
 ### Puesta en marcha con Cloudflare
 
-1. **Recibir en `contact@indroic.dev`:** Cloudflare → Email → *Email Routing* → crea la dirección `contact` y reenvíala a tu bandeja.
-2. **Enviar desde el formulario:** crea una cuenta en Resend, añade el dominio `indroic.dev` y copia sus registros SPF/DKIM al DNS de Cloudflare. Crea una clave de API.
+1. **Recibir en `contact@indroic.dev`:** apunta el MX al servidor de correo (en este proyecto, Stalwart en el mismo VPS).
+2. **Enviar desde el formulario:** crea una cuenta SMTP dedicada (por ejemplo `form@indroic.dev`) y configura `SMTP_*`. Publica SPF, DKIM y DMARC del servidor de correo y pon el rDNS de la IP a su nombre.
 3. **Antispam (opcional):** Cloudflare → Turnstile → crea un widget para `indroic.dev` y copia la clave del sitio y la secreta.
 
 ## Despliegue en Dokploy

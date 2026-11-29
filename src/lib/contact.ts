@@ -101,7 +101,7 @@ export async function verifyTurnstile(token: string, ip: string): Promise<boolea
   }
 }
 
-// ---------- Envío del correo con Resend ----------
+// ---------- Envío del correo por SMTP (Stalwart) ----------
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -109,16 +109,18 @@ const escapeHtml = (s: string) =>
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
 
 export async function sendEmail(input: ContactInput): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASSWORD;
   const to = process.env.CONTACT_TO ?? 'contact@indroic.dev';
-  const from = process.env.CONTACT_FROM ?? 'Portafolio <no-reply@indroic.dev>';
+  const from = process.env.CONTACT_FROM ?? 'Portafolio <form@indroic.dev>';
 
-  if (!apiKey) {
+  if (!host || !user || !pass) {
     if (import.meta.env.DEV) {
-      console.info('[contact] RESEND_API_KEY no configurada; mensaje de prueba:', input.name, input.email);
+      console.info('[contact] SMTP no configurado; mensaje de prueba:', input.name, input.email);
       return;
     }
-    throw new Error('RESEND_API_KEY is not configured');
+    throw new Error('SMTP is not configured');
   }
 
   const name = oneLine(input.name);
@@ -126,17 +128,24 @@ export async function sendEmail(input: ContactInput): Promise<void> {
   const text = `Nombre: ${name}\nCorreo: ${email}\nIdioma de la página: ${input.lang}\n\n${input.message.trim()}`;
   const html = `<p><strong>Nombre:</strong> ${escapeHtml(name)}<br><strong>Correo:</strong> ${escapeHtml(email)}<br><strong>Idioma:</strong> ${input.lang}</p><p style="white-space:pre-wrap">${escapeHtml(input.message.trim())}</p>`;
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: email,
-      subject: `[Portafolio] ${name}`.slice(0, 120),
-      text,
-      html,
-    }),
+  // Import dinámico: solo se carga cuando hay que enviar.
+  const { createTransport } = await import('nodemailer');
+  const transport = createTransport({
+    host,
+    port: Number(process.env.SMTP_PORT ?? 465),
+    secure: true, // TLS implícito (puerto 465)
+    // El certificado es del nombre público; dentro de Docker el host es otro.
+    tls: { servername: process.env.SMTP_TLS_SERVERNAME ?? host },
+    auth: { user, pass },
+    connectionTimeout: 10_000,
+    socketTimeout: 15_000,
   });
-  if (!res.ok) throw new Error(`Resend responded ${res.status}`);
+  await transport.sendMail({
+    from,
+    to,
+    replyTo: email,
+    subject: `[Portafolio] ${name}`.slice(0, 120),
+    text,
+    html,
+  });
 }
