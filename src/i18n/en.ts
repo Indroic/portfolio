@@ -143,6 +143,7 @@ export const en: Dict = {
   errEmail: 'Please enter a valid email so I can reply.',
   errMsg: 'Tell me a little more (at least 10 characters).',
   errServer: 'The message could not be sent. Please try again in a few minutes.',
+  errCaptcha: 'Please confirm you are human (wait for the challenge to finish) and try again.',
   errRate: 'Too many attempts. Wait a few minutes and try again.',
   sendingH: 'Transmitting…',
   sendingP: 'Sending your message',

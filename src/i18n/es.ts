@@ -143,6 +143,7 @@ export const es = {
   errEmail: 'Escribe un correo válido para poder responderte.',
   errMsg: 'Cuéntame un poco más (mínimo 10 caracteres).',
   errServer: 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos.',
+  errCaptcha: 'Confirma que eres una persona (espera a que el desafío termine) e inténtalo de nuevo.',
   errRate: 'Demasiados intentos. Espera unos minutos e inténtalo otra vez.',
   sendingH: 'Transmitiendo…',
   sendingP: 'Enviando tu mensaje',

@@ -64,6 +64,7 @@ function initContact() {
     msg: root.dataset.errMsg ?? '',
     server: root.dataset.errServer ?? '',
     rate: root.dataset.errRate ?? '',
+    captcha: root.dataset.errCaptcha ?? '',
   };
 
   const show = (state: State) => {
@@ -124,6 +125,7 @@ function initContact() {
       const body = await res.json().catch(() => ({}) as { code?: string });
       const code = (body as { code?: string }).code;
       if (res.status === 429) fail(t.rate);
+      else if (code === 'captcha') fail(t.captcha);
       else if (code === 'name') fail(t.name, form.elements.namedItem('name') as HTMLElement);
       else if (code === 'email') fail(t.email, form.elements.namedItem('email') as HTMLElement);
       else if (code === 'message') fail(t.msg, message);
