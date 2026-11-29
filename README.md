@@ -28,6 +28,14 @@ Requiere Node 22 o superior.
 
 > **El inglés es un borrador** escrito por Claude. Debe revisarlo una persona con buen nivel antes de publicar.
 
+## SEO y vista previa al compartir
+
+- `public/robots.txt` y `/sitemap.xml` (se genera al compilar, con `hreflang` es/en y fecha de modificación).
+- Metadatos Open Graph y Twitter con imagen de vista previa de 1200×630 por idioma (`public/og-es.jpg`, `public/og-en.jpg`) para WhatsApp, Telegram, LinkedIn o X. Datos estructurados JSON-LD (`Person`).
+- `site.webmanifest`, iconos, `/.well-known/security.txt` y una página 404 con `noindex`.
+- Google Search Console: define `PUBLIC_GOOGLE_SITE_VERIFICATION` (también como *build arg*) o verifica el dominio por DNS en Cloudflare. Después envía `https://indroic.dev/sitemap.xml`.
+- Si cambias el titular o el diseño, regenera las imágenes de vista previa. Las redes sociales las guardan en caché: para forzar la actualización usa el depurador de Facebook/Meta o vuelve a compartir con `?v=2`.
+
 ## Formulario de contacto
 
 `POST /api/contact` valida en el servidor, limita los envíos (5 cada 10 minutos por IP), descarta bots con un campo trampa, comprueba el origen y, si configuras Turnstile, verifica el desafío. Envía el correo con [Resend](https://resend.com). Variables en [`.env.example`](./.env.example).

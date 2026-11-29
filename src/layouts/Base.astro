@@ -16,9 +16,13 @@ interface Props {
   title: string;
   description: string;
   imageAlt: string;
+  /** Páginas que no deben indexarse (por ejemplo, el 404). */
+  noindex?: boolean;
 }
 
-const { lang, title, description, imageAlt } = Astro.props;
+const { lang, title, description, imageAlt, noindex = false } = Astro.props;
+// Verificación de propiedad en Google Search Console (opcional): PUBLIC_GOOGLE_SITE_VERIFICATION.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION as string | undefined;
 const site = Astro.site ?? new URL('https://indroic.dev');
 const canonical = new URL(pathFor(lang), site).href;
 const imageUrl = new URL(`/og-${lang}.jpg`, site).href;
@@ -54,8 +58,11 @@ const alternates = (['es', 'en'] as const).map((l) => ({ lang: l, href: new URL(
     <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="author" content="David Latosefki" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <!-- Vista previa al compartir el enlace (WhatsApp, Telegram, LinkedIn, X, Slack…) -->
     <meta property="og:type" content="website" />
