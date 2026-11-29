@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { parse, validate, rateLimited, verifyTurnstile, sendEmail } from '../../lib/contact';
+import { parse, validate, rateLimited, verifyTurnstile, sendEmail } from '@/lib/contact';
 
 // Esta ruta se ejecuta en el servidor; el resto del sitio es estático.
 export const prerender = false;

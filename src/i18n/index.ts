@@ -1,5 +1,5 @@
-import { es, type Dict } from './es';
-import { en } from './en';
+import { es, type Dict } from '@/i18n/es';
+import { en } from '@/i18n/en';
 
 export type Lang = 'es' | 'en';
 

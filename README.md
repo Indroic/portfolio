@@ -26,6 +26,8 @@ Requiere Node 22 o superior.
 | Lógica del navegador | `src/scripts/site.ts` |
 | Formulario (servidor) | `src/pages/api/contact.ts` y `src/lib/contact.ts` |
 
+Las importaciones usan el alias `@/` (apunta a `src/`), por ejemplo `import { getDict } from '@/i18n'`, en lugar de rutas como `../../i18n`.
+
 > **El inglés es un borrador** escrito por Claude. Debe revisarlo una persona con buen nivel antes de publicar.
 
 ## SEO y vista previa al compartir

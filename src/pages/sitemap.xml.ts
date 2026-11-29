@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { pathFor } from '../i18n';
+import { pathFor } from '@/i18n';
 
 // Se genera al compilar: la fecha de modificación es la del último despliegue.
 export const GET: APIRoute = ({ site }) => {

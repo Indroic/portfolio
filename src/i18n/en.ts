@@ -1,5 +1,5 @@
 // English copy. DRAFT written by Claude: it must be reviewed by someone with strong English before going live.
-import type { Dict } from './es';
+import type { Dict } from '@/i18n/es';
 
 export const en: Dict = {
   lang: 'en',

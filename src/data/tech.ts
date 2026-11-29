@@ -1,4 +1,4 @@
-import { brand } from './brandIcons';
+import { brand } from '@/data/brandIcons';
 
 /** Iconos de línea para tecnologías o conceptos sin logo de marca. */
 export const generic: Record<string, string> = {

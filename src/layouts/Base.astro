@@ -7,9 +7,9 @@ import '@fontsource/hanken-grotesk/500.css';
 import '@fontsource/hanken-grotesk/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
-import '../styles/global.css';
-import type { Lang } from '../i18n';
-import { pathFor } from '../i18n';
+import '@/styles/global.css';
+import type { Lang } from '@/i18n';
+import { pathFor } from '@/i18n';
 
 interface Props {
   lang: Lang;
@@ -92,7 +92,7 @@ const alternates = (['es', 'en'] as const).map((l) => ({ lang: l, href: new URL(
       <slot />
     </div>
     <script>
-      import '../scripts/site';
+      import '@/scripts/site';
     </script>
   </body>
 </html>
